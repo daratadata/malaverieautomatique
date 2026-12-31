@@ -1,5 +1,5 @@
 /* L'écran reste disponible sans réseau ; les données viennent toujours du serveur. */
-const V = 'malaverie-1', FILES = ['./', 'style.css', 'config.js', 'app.js', 'manifest.json', 'assets/qrcode.js', 'assets/lexend.woff2', 'assets/logo.png', 'assets/icon-192.png'];
+const V = 'malaverie-5', FILES = ['./', 'style.css', 'config.js', 'app.js', 'manifest.json', 'assets/qrcode.js', 'assets/lexend.woff2', 'assets/logo.png', 'assets/icon-192.png'];
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
